@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Quiz – Vie politique & économique française (Vrai / Faux)</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #f4f6fb;
+      color: #222;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: linear-gradient(120deg, #0046ad, #e2001a);
+      color: white;
+      padding: 22px 30px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+    header h1 {
+      margin: 0 0 4px;
+      font-size: 1.8rem;
+    }
+    header p {
+      margin: 0;
+      font-size: 0.95rem;
+      opacity: 0.92;
+    }
+    main {
+      max-width: 1000px;
+      margin: 25px auto 40px;
+      background: white;
+      border-radius: 12px;
+      padding: 20px 25px 30px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    }
+    h2.section-title {
+      margin-top: 26px;
+      border-left: 6px solid #0046ad;
+      padding-left: 10px;
+      font-size: 1.2rem;
+      color: #0046ad;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .section-desc {
+      font-size: 0.9rem;
+      color: #555;
+      margin: 4px 0 10px;
+    }
+    .question {
+      border-radius: 10px;
+      padding: 12px 14px 10px;
+      margin: 10px 0;
+      border: 1px solid #e0e4f1;
+      background: #fafbff;
+      transition: box-shadow 0.15s ease, transform 0.1s ease, border-color 0.15s ease;
+    }
+    .question:hover {
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      transform: translateY(-1px);
+    }
+    .statement {
+      margin: 0 0 8px;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+    .choices {
+      display: flex;
+      gap: 18px;
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+    }
+    .choices label {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .choices input[type="radio"] {
+      margin: 0;
+    }
+    .feedback {
+      display: none;
+      margin-top: 4px;
+      padding-top: 4px;
+      border-top: 1px dashed #d0d5ec;
+      font-size: 0.9rem;
+    }
+    .result {
+      font-weight: 600;
+      margin: 0 0 2px;
+    }
+    .result.good {
+      color: #0b7a2a;
+    }
+    .result.bad {
+      color: #b00020;
+    }
+    .explanation {
+      margin: 0;
+      color: #333;
+    }
+    .question.correct {
+      border-color: #b6e6c5;
+    }
+    .question.incorrect {
+      border-color: #f1b5c0;
+    }
+    .controls-global {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .score-display {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #0046ad;
+    }
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.15s ease;
+    }
+    button:active {
+      transform: translateY(1px);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.18);
+    }
+    #resetBtn {
+      background: #e6e9f5;
+      color: #222;
+    }
+    #showScoreBtn {
+      background: linear-gradient(120deg, #0046ad, #0064ff);
+      color: white;
+    }
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: #666;
+      padding-bottom: 20px;
+    }
+    @media (max-width: 700px) {
+      main {
+        margin: 10px;
+        padding: 15px;
+      }
+      .choices {
+        flex-direction: column;
+        gap: 6px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Quiz – Vie politique & économique française</h1>
+    <p>Questions Vrai / Faux pour tester et corriger vos intuitions sur la politique, l’économie et les finances publiques.</p>
+  </header>
+  <main>
+<section>
+  <h2 class="section-title">Institutions &amp; vie politique</h2>
+  <p class="section-desc">Comprendre comment fonctionne la République française, qui fait quoi et avec quels pouvoirs.</p>
+  <div class="question" data-answer="V" data-qid="q1">
+    <p class="statement"><strong>Question 1.</strong> La Constitution française définit la France comme une « République indivisible, laïque, démocratique et sociale ».</p>
+    <div class="choices">
+      <label><input type="radio" name="q1" value="V"> Vrai</label>
+      <label><input type="radio" name="q1" value="F"> Faux</label>
+    </div>
+    <div class="feedback">
+      <p class="result"></p>
+      <p class="explanation">C’est l’article 1ᵉʳ de la Constitution de 1958. Cette formule insiste à la fois sur l’unité du territoire, la séparation de l’État et des religions, le régime représentatif et la dimension sociale.</p>
+    </div>
+  </div>
+  <div class="question" data-answer="V" data-qid="q2">
+    <p class="statement"><strong>Question 2.</strong> Le Président de la République peut dissoudre l’Assemblée nationale quand il le souhaite, sans avis obligatoire du Parlement.</p>
+    <div class="choices">
+      <label><input type="radio" name="q2" value="V"> Vrai</label>
+      <label><input type="radio" name="q2" value="F"> Faux</label>
+    </div>
+    <div class="feedback">
+      <p class="result"></p>
+      <p class="explanation">L’article 12 de la Constitution lui donne ce pouvoir, sous réserve de ne pas procéder à une nouvelle dissolution dans l’année qui suit.</p>
+    </div>
+  </div>
+  <div class="question" data-answer="F" data-qid="q3">
+    <p class="statement"><strong>Question 3.</strong> Le Sénat peut renverser le gouvernement par une motion de censure.</p>
+    <div class="choices">
+      <label><input type="radio" name="q3" value="V"> Vrai</label>
+      <label><input type="radio" name="q3" value="F"> Faux</label>
+    </div>
+    <div class="feedback">
+      <p class="result"></p>
+      <p class="explanation">Seule l’Assemblée nationale peut renverser le gouvernement par une motion de censure. Le Sénat peut exprimer un désaccord politique mais ne provoque pas la chute du gouvernement.</p>
+    </div>
+  </div>
+  <div class="question" data-answer="V" data-qid="q4">
+    <p class="statement"><strong>Question 4.</strong> La France compte plus de communes que l’Allemagne, l’Espagne et l’Italie réunies.</p>
+    <div class="choices">
+      <label><input type="radio" name="q4" value="V"> Vrai</label>
+      <label><input type="radio" name="q4" value="F"> Faux</label>
+    </div>
+    <div class="feedback">
+      <p class="result"></p>
+      <p class="explanation">La France compte environ 34 900 communes, contre environ 11 000 en Allemagne, 7 900 en Italie et 8 100 en Espagne. C’est une singularité historique et administrative.</p>
+    </div>
+  </div>
+  <div class="question" data-answer="F" data-qid="q5">
+    <p class="statement"><strong>Question 5.</strong> Les députés français sont élus au scrutin proportionnel.</p>
+    <div class="choices">
+      <label><input type="radio" name="q5" value="V"> Vrai</label>
+      <label><input type="radio" name="q5" value="F"> Faux</label>
+    </div>
+    <div class="feedback">
+      <p class="result"></p>
+      <p class="explanation">Les députés sont élus au scrutin uninominal majoritaire à deux tours, ce qui favorise les grands partis et les majorités stables, au détriment de la stricte proportionnalité.</p>
+    </div>
+  </div>
+  <div class="question" data-answer="V" data-qid="q6">
+    <p class="statement"><strong>Question 6.</strong> Le Conseil constitutionnel peut censurer une loi votée par le Parlement s’il la juge contraire à la Constitution.</p>
+    <div class="choices">
+      <label><input type="radio" name="q6" value="V"> Vrai</label>
+      <label><input type="radio" name="q6" value="F"> Faux</label>
+    </div>
+    <div class="feedback">
+      <p class="result"></p>
+      <p class="explanation">Saisi par certaines autorités (Président, Premier ministre, parlementaires, etc.), le Conseil constitutionnel contrôle la conformité des lois, y compris des lois de finances.</p>
+    </div>
+  </div>
+  <div class="question" data-answer="F" data-qid="q7">
+    <p class="statement"><strong>Question 7.</strong> Les régions françaises disposent de pouvoirs législatifs comparables à ceux des Länder allemands.</p>
+    <div class="choices">
+      <label><input type="radio" name="q7" value="V"> Vrai</label>
+      <label><input type="radio" name="q7" value="F"> Faux</label>
+    </div>
+    <div class="feedback">
+      <p class="result"></p>
+      <p class="explanation">Les Länder allemands ont un véritable pouvoir législatif. Les régions françaises n’ont qu’un pouvoir réglementaire limité et restent très dépendantes de l’État central.</p>
+    </div>
+  </div>
+  <div class="question" data-answer="V" data-qid="q8">
+    <p class="statement"><strong>Question 8.</strong> Le maire est souvent l’élu qui a le plus d’impact concret sur la vie quotidienne des citoyens.</p>
+    <div class="choices">
+      <label><input type="radio" name="q8" value="V"> Vrai</label>
+      <label><input type="radio" name="q8" value="F"> Faux</label>
+    </div>
+    <div class="feedback">
+      <p class="result"></p>
+      <p class="explanation">Le maire gère l’urbanisme local, une partie de la voirie, les écoles primaires, l’état civil, certains services sociaux et de proximité. Son pouvoir concret est très important.</p>
+    </div>
+  </div>
+  <div class="question" data-answer="V" data-qid="q9">
+    <p class="statement"><strong>Question 9.</strong> Lorsque le gouvernement utilise l’article 49.3 sur un texte, celui-ci peut être adopté sans vote direct de l’Assemblée nationale.</p>
+    <div class="choices">
+      <label><input type="radio" name="q9" value="V"> Vrai</label>
+      <label><input type="radio" name="q9" value="F"> Faux</label>
+    </div>
+    <div class="feedback">
+      <p class="result"></p>
+      <p class="explanation">Le 49.3 engage la responsabilité du gouvernement : sauf si une motion de censure est adoptée, le texte est considéré comme adopté sans vote article par article.</p>
+    </div>
+  </div>
+  <div class="question" data-answer="F" data-qid="q10">
+    <p class="statement"><strong>Question 10.</strong> Depuis 1974, la France a connu plusieurs années d’excédent budgétaire.</p>
+    <div class="choices">
+      <label><input type="radio" name="q10" value="V"> Vrai</label>
+      <label><input type="radio" name="q10" value="F"> Faux</label>
+    </div>
+    <div class="feedback">
+      <p class="result"></p>
+      <p class="explanation">Le dernier exercice en excédent date de 1974. Depuis, la France enchaîne les déficits publics, ce qui alimente la dette année après année.</p>
+    </div>
+  </div>
+</section>
+<section>
+  <h2 class="section-title">Dépenses publiques, recettes et dette</h2>
+  <p class="section-desc">Saisir les grands ordres de grandeur des finances publiques françaises.</p>
+  <div class="question" data-answer="V" data-qid="q11">
+    <p class="statement"><strong>Question 11.</strong> Les dépenses publiques françaises font partie des plus élevées au monde en pourcentage du PIB.</p>
+    <div class="choices">
+      <label><input type="radio" name="q11" value="V"> Vrai</label>
+      <label><input type="radio" name="q11" value="F"> Faux</label>
+    </div>
+    <div class="feedback">
+      <p class="result"></p>
+      <p class="explanation">Le produit intérieur brut (PIB) mesure la valeur totale de tout ce qui est produite dans un pays en un an. Contrairement à une idée répandue, il ne correspond pas à la somme des chiffres d’affaires de toutes les entreprises, car cela compterait plusieurs fois la même richesse. Pour éviter cela, on utilise la notion de valeur ajoutée : chaque entreprise ne compte que ce qu’elle ajoute réellement au produit final. L’exemple classique est celui du blé, de la farine et du pain : l’agriculteur produit du blé, le meunier transforme ce blé en farine, puis le boulanger transforme la farine en baguette. Si l’on additionnait les chiffres d’affaires de chacun, on compterait plusieurs fois la valeur du blé. Le PIB ne retient donc que la ‘richesse créée’ à chaque étape, c’est‑à‑dire la valeur ajoutée : la production de blé par l’agriculteur, la transformation en farine par le meunier (moins le coût du blé) et la transformation en pain par le boulanger (moins le coût de la farine). On peut imaginer l’économie comme une immense ‘usine nationale’ composée de milliers d’ateliers : le PIB est la somme de toutes les valeurs ajoutées créées par ces ateliers (entreprises, administrations, indépendants…). Ainsi, le PIB mesure la richesse réellement créée dans l’année, et non le total des ventes ou des chiffres d’affaires cumulés.</p>
+    </div>
+  </div>
+  <div class="question" data-answer="V" data-qid="q12">
+    <p class="statement"><strong>Question 12.</strong> Les dépenses publiques françaises représentent plus de 1 600 milliards d’euros par an.</p>
+    <div class="choices">
+      <label><input type="radio" name="q12" value="V"> Vrai</label>
+      <label><input type="radio" name="q12" value="F"> Faux</label>
+    </div>
+    <div class="feedback">
+      <p class="result"></p>
+      <p class="explanation">En additionnant l’État, la Sécurité sociale et les collectivités locales, on obtient environ 1 670 milliards d’euros de dépenses publiques annuelles.</p>
+    </div>
+  </div>
+  <div class="question" data-answer="V" data-qid="q13">
+    <p class="statement"><strong>Question 13.</strong> La protection sociale (retraites, santé, famille, chômage, etc.) représente plus de la moitié des dépenses publiques.</p>
+    <div class="choices">
+      <label><input type="radio" name="q13" value="V"> Vrai</label>
+      <label><input type="radio" name="q13" value="F"> Faux</label>
+    </div>
+    <div class="feedback">
+      <p class="result"></p>
+      <p class="explanation">Le produit intérieur brut (PIB) mesure la valeur totale de tout ce qui est produite dans un pays en un an. Contrairement à une idée répandue, il ne correspond pas à la somme des chiffres d’affaires de toutes les entreprises, car cela compterait plusieurs fois la même richesse. Pour éviter cela, on utilise la notion de valeur ajoutée : chaque entreprise ne compte que ce qu’elle ajoute réellement au produit final. L’exemple classique est celui du blé, de la farine et du pain : l’agriculteur produit du blé, le meunier transforme ce blé en farine, puis le boulanger transforme la farine en baguette. Si l’on additionnait les chiffres d’affaires de chacun, on compterait plusieurs fois la valeur du blé. Le PIB ne retient donc que la ‘richesse créée’ à chaque étape, c’est‑à‑dire la valeur ajoutée : la production de blé par l’agriculteur, la transformation en farine par le meunier (moins le coût du blé) et la transformation en pain par le boulanger (moins le coût de la farine). On peut imaginer l’économie comme une immense ‘usine nationale’ composée de milliers d’ateliers : le PIB est la somme de toutes les valeurs ajoutées créées par ces ateliers (entreprises, administrations, indépendants…). Ainsi, le PIB mesure la richesse réellement créée dans l’année, et non le total des ventes ou des chiffres d’affaires cumulés.</p>
+    </div>
+  </div>
+  <div class="question" data-answer="F" data-qid="q14">
+    <p class="statement"><strong>Question 14.</strong> La France dépense plus en défense et en justice réunies qu’en retraites.</p>
+    <div class="choices">
+      <label><input type="radio" name="q14" value="V"> Vrai</label>
+      <label><input type="radio" name="q14" value="F"> Faux</label>
+    </div>
+    <div class="feedback">
+      <p class="result"></p>
+      <p class="explanation">Les retraites représentent plus de 300 milliards d’euros, soit davantage que l’ensemble des budgets d’éducation, de défense et de justice réunis.</p>
+    </div>
+  </div>
+  <div class="question" data-answer="V" data-qid="q15">
+    <p class="statement"><strong>Question 15.</strong> Les intérêts de la dette publique française représentent plus de 50 milliards d’euros par an.</p>
+    <div class="choices">
+      <label><input type="radio" name="q15" value="V"> Vrai</label>
+      <label><input type="radio" name="q15" value="F"> Faux</label>
+    </div>
+    <div class="feedback">
+      <p class="result"></p>
+      <p class="explanation">Avec la remontée des taux, la charge d’intérêts dépasse 50 milliards d’euros par an, ce qui en fait un poste de dépense comparable à celui de plusieurs grands ministères.</p>
+    </div>
+  </div>
+  <div class="question" data-answer="F" data-qid="q16">
+    <p class="statement"><strong>Question 16.</strong> L’impôt sur le revenu est la première source de recettes fiscales de l’État.</p>
+    <div class="choices">
+      <label><input type="radio" name="q16" value="V"> Vrai</label>
+      <label><input type="radio" name="q16" value="F"> Faux</label>
+    </div>
+    <div class="feedback">
+      <p class="result"></p>
+      <p class="explanation">La première recette de l’État est la TVA. L’impôt sur le revenu ne représente qu’une fraction relativement modeste des prélèvements obligatoires.</p>
+    </div>
+  </div>
+  <div class="question" data-answer="V" data-qid="q17">
+    <p class="statement"><strong>Question 17.</strong> Plus de la moitié des foyers fiscaux français ne paient pas d’impôt sur le revenu.</p>
+    <div class="choices">
+      <label><input type="radio" name="q17" value="V"> Vrai</label>
+      <label><input type="radio" name="q17" value="F"> Faux</label>
+    </div>
+    <div class="feedback">
+      <p class="result"></p>
+      <p class="explanation">Environ 56 % des foyers fiscaux ne sont pas imposables à l’impôt sur le revenu, ce qui alimente l’idée d’un impôt concentré sur une partie de la population.</p>
+    </div>
+  </div>
+  <div class="question" data-answer="V" data-qid="q18">
+    <p class="statement"><strong>Question 18.</strong> Le déficit public annuel de la France est de l’ordre de 5 à 6 % du PIB, soit environ 170 milliards d’euros.</p>
+    <div class="choices">
+      <label><input type="radio" name="q18" value="V"> Vrai</label>
+      <label><input type="radio" name="q18" value="F"> Faux</label>
+    </div>
+    <div class="feedback">
+      <p class="result"></p>
+      <p class="explanation">Le produit intérieur brut (PIB) mesure la valeur totale de tout ce qui est produite dans un pays en un an. Contrairement à une idée répandue, il ne correspond pas à la somme des chiffres d’affaires de toutes les entreprises, car cela compterait plusieurs fois la même richesse. Pour éviter cela, on utilise la notion de valeur ajoutée : chaque entreprise ne compte que ce qu’elle ajoute réellement au produit final. L’exemple classique est celui du blé, de la farine et du pain : l’agriculteur produit du blé, le meunier transforme ce blé en farine, puis le boulanger transforme la farine en baguette. Si l’on additionnait les chiffres d’affaires de chacun, on compterait plusieurs fois la valeur du blé. Le PIB ne retient donc que la ‘richesse créée’ à chaque étape, c’est‑à‑dire la valeur ajoutée : la production de blé par l’agriculteur, la transformation en farine par le meunier (moins le coût du blé) et la transformation en pain par le boulanger (moins le coût de la farine). On peut imaginer l’économie comme une immense ‘usine nationale’ composée de milliers d’ateliers : le PIB est la somme de toutes les valeurs ajoutées créées par ces ateliers (entreprises, administrations, indépendants…). Ainsi, le PIB mesure la richesse réellement créée dans l’année, et non le total des ventes ou des chiffres d’affaires cumulés.</p>
+    </div>
+  </div>
+  <div class="question" data-answer="F" data-qid="q19">
+    <p class="statement"><strong>Question 19.</strong> Le commerce extérieur français (biens) est globalement excédentaire.</p>
+    <div class="choices">
+      <label><input type="radio" name="q19" value="V"> Vrai</label>
+      <label><input type="radio" name="q19" value="F"> Faux</label>
+    </div>
+    <div class="feedback">
+      <p class="result"></p>
+      <p class="explanation">La France connaît un déficit commercial chronique sur les biens, de l’ordre de plusieurs dizaines de milliards d’euros par an, même si la facture énergétique peut faire varier ce chiffre.</p>
+    </div>
+  </div>
+  <div class="question" data-answer="V" data-qid="q20">
+    <p class="statement"><strong>Question 20.</strong> Les prélèvements obligatoires (impôts + cotisations sociales) représentent un peu plus de 40 % du PIB.</p>
+    <div class="choices">
+      <label><input type="radio" name="q20" value="V"> Vrai</label>
+      <label><input type="radio" name="q20" value="F"> Faux</label>
+    </div>
+    <div class="feedback">
+      <p class="result"></p>
+      <p class="explanation">Le produit intérieur brut (PIB) mesure la valeur totale de tout ce qui est produite dans un pays en un an. Contrairement à une idée répandue, il ne correspond pas à la somme des chiffres d’affaires de toutes les entreprises, car cela compterait plusieurs fois la même richesse. Pour éviter cela, on utilise la notion de valeur ajoutée : chaque entreprise ne compte que ce qu’elle ajoute réellement au produit final. L’exemple classique est celui du blé, de la farine et du pain : l’agriculteur produit du blé, le meunier transforme ce blé en farine, puis le boulanger transforme la farine en baguette. Si l’on additionnait les chiffres d’affaires de chacun, on compterait plusieurs fois la valeur du blé. Le PIB ne retient donc que la ‘richesse créée’ à chaque étape, c’est‑à‑dire la valeur ajoutée : la production de blé par l’agriculteur, la transformation en farine par le meunier (moins le coût du blé) et la transformation en pain par le boulanger (moins le coût de la farine). On peut imaginer l’économie comme une immense ‘usine nationale’ composée de milliers d’ateliers : le PIB est la somme de toutes les valeurs ajoutées créées par ces ateliers (entreprises, administrations, indépendants…). Ainsi, le PIB mesure la richesse réellement créée dans l’année, et non le total des ventes ou des chiffres d’affaires cumulés.</p>
+    </div>
+  </div>
+</section>
+<section>
+  <h2 class="section-title">Fonction publique, comparaisons et paradoxes</h2>
+  <p class="section-desc">Explorer la taille de l’appareil public et quelques ‘absurdités’ du système.</p>
+  <div class="question" data-answer="V" data-qid="q21">
+    <p class="statement"><strong>Question 21.</strong> La fonction publique française emploie près de 6 millions d’agents.</p>
+    <div class="choices">
+      <label><input type="radio" name="q21" value="V"> Vrai</label>
+      <label><input type="radio" name="q21" value="F"> Faux</label>
+    </div>
+    <div class="feedback">
+      <p class="result"></p>
+      <p class="explanation">En comptant les trois versants (État, hospitalier, territorial), on atteint environ 5,8 millions d’agents, soit autour de 20 % de l’emploi total.</p>
+    </div>
+  </div>
+  <div class="question" data-answer="F" data-qid="q22">
+    <p class="statement"><strong>Question 22.</strong> La France a moins de strates administratives que l’Allemagne.</p>
+    <div class="choices">
+      <label><input type="radio" name="q22" value="V"> Vrai</label>
+      <label><input type="radio" name="q22" value="F"> Faux</label>
+    </div>
+    <div class="feedback">
+      <p class="result"></p>
+      <p class="explanation">La France cumule communes, intercommunalités, départements, régions, État, alors que l’Allemagne s’articule principalement autour des communes, des Länder et de l’État fédéral.</p>
+    </div>
+  </div>
+  <div class="question" data-answer="V" data-qid="q23">
+    <p class="statement"><strong>Question 23.</strong> Le code du travail français est l’un des plus volumineux au monde.</p>
+    <div class="choices">
+      <label><input type="radio" name="q23" value="V"> Vrai</label>
+      <label><input type="radio" name="q23" value="F"> Faux</label>
+    </div>
+    <div class="feedback">
+      <p class="result"></p>
+      <p class="explanation">Le code du travail dépasse les 3 000 pages, ce qui en fait un texte particulièrement dense et complexe par rapport à de nombreux pays comparables.</p>
+    </div>
+  </div>
+  <div class="question" data-answer="V" data-qid="q24">
+    <p class="statement"><strong>Question 24.</strong> La France dépense plus pour les retraites que pour toute sa jeunesse (crèches, écoles, universités) réunie.</p>
+    <div class="choices">
+      <label><input type="radio" name="q24" value="V"> Vrai</label>
+      <label><input type="radio" name="q24" value="F"> Faux</label>
+    </div>
+    <div class="feedback">
+      <p class="result"></p>
+      <p class="explanation">Les dépenses de retraite représentent un montant très supérieur à l’ensemble des dépenses d’éducation et de politiques en faveur de la jeunesse.</p>
+    </div>
+  </div>
+  <div class="question" data-answer="F" data-qid="q25">
+    <p class="statement"><strong>Question 25.</strong> Le système d’aides et de prestations est suffisamment simple pour qu’un citoyen moyen connaisse facilement toutes les aides auxquelles il a droit.</p>
+    <div class="choices">
+      <label><input type="radio" name="q25" value="V"> Vrai</label>
+      <label><input type="radio" name="q25" value="F"> Faux</label>
+    </div>
+    <div class="feedback">
+      <p class="result"></p>
+      <p class="explanation">Le non-recours aux droits est massif : une partie importante des aides n’est pas demandée, car le système est complexe, fragmenté et peu lisible.</p>
+    </div>
+  </div>
+  <div class="question" data-answer="V" data-qid="q26">
+    <p class="statement"><strong>Question 26.</strong> Les aides aux entreprises en France dépassent 150 milliards d’euros par an.</p>
+    <div class="choices">
+      <label><input type="radio" name="q26" value="V"> Vrai</label>
+      <label><input type="radio" name="q26" value="F"> Faux</label>
+    </div>
+    <div class="feedback">
+      <p class="result"></p>
+      <p class="explanation">Selon les rapports récents (Inspection générale des finances, Haut-commissariat au Plan, commissions d’enquête parlementaires), le montant des aides publiques aux entreprises varie entre 150 et plus de 200 milliards d’euros par an selon le périmètre retenu. C’est un ordre de grandeur comparable, voire supérieur, au déficit public annuel (environ 170 milliards d’euros en 2024). Ces aides bénéficient à l’ensemble du tissu productif, mais de façon inégale : environ 40 % vont aux grandes entreprises (dont beaucoup de groupes du CAC40), autour de 35 % aux ETI et un peu moins de 25 % aux PME et TPE.</p>
+    </div>
+  </div>
+  <div class="question" data-answer="F" data-qid="q27">
+    <p class="statement"><strong>Question 27.</strong> Sur les dix dernières années, la France a connu plusieurs exercices sans déficit public.</p>
+    <div class="choices">
+      <label><input type="radio" name="q27" value="V"> Vrai</label>
+      <label><input type="radio" name="q27" value="F"> Faux</label>
+    </div>
+    <div class="feedback">
+      <p class="result"></p>
+      <p class="explanation">La France ne connaît plus d’excédent public depuis 1974. Sur les dernières décennies, tous les exercices se soldent par un déficit.</p>
+    </div>
+  </div>
+  <div class="question" data-answer="V" data-qid="q28">
+    <p class="statement"><strong>Question 28.</strong> Les dépenses sociales (retraites, santé, prestations familiales, chômage…) sont, en pourcentage du PIB, parmi les plus élevées d’Europe.</p>
+    <div class="choices">
+      <label><input type="radio" name="q28" value="V"> Vrai</label>
+      <label><input type="radio" name="q28" value="F"> Faux</label>
+    </div>
+    <div class="feedback">
+      <p class="result"></p>
+      <p class="explanation">Le produit intérieur brut (PIB) mesure la valeur totale de tout ce qui est produite dans un pays en un an. Contrairement à une idée répandue, il ne correspond pas à la somme des chiffres d’affaires de toutes les entreprises, car cela compterait plusieurs fois la même richesse. Pour éviter cela, on utilise la notion de valeur ajoutée : chaque entreprise ne compte que ce qu’elle ajoute réellement au produit final. L’exemple classique est celui du blé, de la farine et du pain : l’agriculteur produit du blé, le meunier transforme ce blé en farine, puis le boulanger transforme la farine en baguette. Si l’on additionnait les chiffres d’affaires de chacun, on compterait plusieurs fois la valeur du blé. Le PIB ne retient donc que la ‘richesse créée’ à chaque étape, c’est‑à‑dire la valeur ajoutée : la production de blé par l’agriculteur, la transformation en farine par le meunier (moins le coût du blé) et la transformation en pain par le boulanger (moins le coût de la farine). On peut imaginer l’économie comme une immense ‘usine nationale’ composée de milliers d’ateliers : le PIB est la somme de toutes les valeurs ajoutées créées par ces ateliers (entreprises, administrations, indépendants…). Ainsi, le PIB mesure la richesse réellement créée dans l’année, et non le total des ventes ou des chiffres d’affaires cumulés.</p>
+    </div>
+  </div>
+  <div class="question" data-answer="F" data-qid="q29">
+    <p class="statement"><strong>Question 29.</strong> Le délai pour obtenir un permis de construire en France est généralement plus court que la moyenne de l’OCDE.</p>
+    <div class="choices">
+      <label><input type="radio" name="q29" value="V"> Vrai</label>
+      <label><input type="radio" name="q29" value="F"> Faux</label>
+    </div>
+    <div class="feedback">
+      <p class="result"></p>
+      <p class="explanation">Les procédures d’urbanisme sont souvent jugées longues et complexes, avec des délais supérieurs à ceux de nombreux autres pays développés.</p>
+    </div>
+  </div>
+  <div class="question" data-answer="V" data-qid="q30">
+    <p class="statement"><strong>Question 30.</strong> Certains dispositifs d’aides publiques coûtent plus cher à gérer qu’ils ne redistribuent réellement en prestations.</p>
+    <div class="choices">
+      <label><input type="radio" name="q30" value="V"> Vrai</label>
+      <label><input type="radio" name="q30" value="F"> Faux</label>
+    </div>
+    <div class="feedback">
+      <p class="result"></p>
+      <p class="explanation">Plusieurs rapports de la Cour des comptes soulignent l’existence de dispositifs peu efficaces, dont le coût de gestion est très élevé au regard des montants effectivement versés aux bénéficiaires.</p>
+    </div>
+  </div>
+</section>
+<section>
+  <h2 class="section-title">Ordres de grandeur &amp; concepts fondamentaux</h2>
+  <p class="section-desc">Clarifier les notions de PIB, budget, déficit, dette et grandes masses de recettes.</p>
+  <div class="question" data-answer="V" data-qid="q31">
+    <p class="statement"><strong>Question 31.</strong> Le PIB mesure la richesse produite par un pays en une année.</p>
+    <div class="choices">
+      <label><input type="radio" name="q31" value="V"> Vrai</label>
+      <label><input type="radio" name="q31" value="F"> Faux</label>
+    </div>
+    <div class="feedback">
+      <p class="result"></p>
+      <p class="explanation">Le produit intérieur brut (PIB) mesure la valeur totale de tout ce qui est produite dans un pays en un an. Contrairement à une idée répandue, il ne correspond pas à la somme des chiffres d’affaires de toutes les entreprises, car cela compterait plusieurs fois la même richesse. Pour éviter cela, on utilise la notion de valeur ajoutée : chaque entreprise ne compte que ce qu’elle ajoute réellement au produit final. L’exemple classique est celui du blé, de la farine et du pain : l’agriculteur produit du blé, le meunier transforme ce blé en farine, puis le boulanger transforme la farine en baguette. Si l’on additionnait les chiffres d’affaires de chacun, on compterait plusieurs fois la valeur du blé. Le PIB ne retient donc que la ‘richesse créée’ à chaque étape, c’est‑à‑dire la valeur ajoutée : la production de blé par l’agriculteur, la transformation en farine par le meunier (moins le coût du blé) et la transformation en pain par le boulanger (moins le coût de la farine). On peut imaginer l’économie comme une immense ‘usine nationale’ composée de milliers d’ateliers : le PIB est la somme de toutes les valeurs ajoutées créées par ces ateliers (entreprises, administrations, indépendants…). Ainsi, le PIB mesure la richesse réellement créée dans l’année, et non le total des ventes ou des chiffres d’affaires cumulés.</p>
+    </div>
+  </div>
+  <div class="question" data-answer="F" data-qid="q32">
+    <p class="statement"><strong>Question 32.</strong> Le budget de l’État correspond à la totalité des dépenses publiques françaises.</p>
+    <div class="choices">
+      <label><input type="radio" name="q32" value="V"> Vrai</label>
+      <label><input type="radio" name="q32" value="F"> Faux</label>
+    </div>
+    <div class="feedback">
+      <p class="result"></p>
+      <p class="explanation">Le budget de l’État représente environ 450 à 500 milliards d’euros, alors que les dépenses publiques totales (État + Sécurité sociale + collectivités locales) avoisinent 1 670 milliards d’euros.</p>
+    </div>
+  </div>
+  <div class="question" data-answer="F" data-qid="q33">
+    <p class="statement"><strong>Question 33.</strong> Le déficit public et la dette publique sont deux façons de désigner la même chose.</p>
+    <div class="choices">
+      <label><input type="radio" name="q33" value="V"> Vrai</label>
+      <label><input type="radio" name="q33" value="F"> Faux</label>
+    </div>
+    <div class="feedback">
+      <p class="result"></p>
+      <p class="explanation">Le déficit est un flux annuel (ce qui manque sur une année), tandis que la dette est un stock accumulé au fil des déficits passés et des intérêts capitalisés.</p>
+    </div>
+  </div>
+  <div class="question" data-answer="V" data-qid="q34">
+    <p class="statement"><strong>Question 34.</strong> La dette publique française représente environ 113 % du PIB, mais ce ratio ne doit pas être confondu avec un ratio dette/chiffre d’affaires comme en entreprise.</p>
+    <div class="choices">
+      <label><input type="radio" name="q34" value="V"> Vrai</label>
+      <label><input type="radio" name="q34" value="F"> Faux</label>
+    </div>
+    <div class="feedback">
+      <p class="result"></p>
+      <p class="explanation">Comme vu plus haut, le PIB n’est pas équivalent au chiffre d’affaires d’un pays : il mesure la valeur ajoutée créée, pas les recettes publiques. Comparer une dette au PIB n’est donc pas pertinent pour évaluer la soutenabilité réelle. Comparée aux recettes publiques (~1 500 Md€), la dette (~3 300 Md€) représente environ 220 % des recettes annuelles, un indicateur beaucoup plus parlant que le ratio dette/PIB de 113 %.</p>
+    </div>
+  </div>
+  <div class="question" data-answer="V" data-qid="q35">
+    <p class="statement"><strong>Question 35.</strong> Les principales recettes publiques françaises proviennent des cotisations sociales, de la TVA, de la CSG, de l’impôt sur le revenu et de l’impôt sur les sociétés.</p>
+    <div class="choices">
+      <label><input type="radio" name="q35" value="V"> Vrai</label>
+      <label><input type="radio" name="q35" value="F"> Faux</label>
+    </div>
+    <div class="feedback">
+      <p class="result"></p>
+      <p class="explanation">En 2023, les prélèvements obligatoires s’élèvent à environ 1 218 milliards d’euros. Les dix principaux prélèvements représentent 89 % du total : cotisations sociales (~462 Md€), TVA (~205 Md€), CSG (~147 Md€), impôt sur le revenu (~89 Md€), impôt sur les sociétés (~57 Md€), taxe foncière (~41 Md€), accises sur l’énergie (~30 Md€), droits de succession et donation (~21 Md€), droits de mutation immobiliers (~19 Md€) et taxe sur les salaires (~17 Md€). Contrairement à une idée répandue, l’impôt sur le revenu ne finance qu’une part relativement modeste du système.</p>
+    </div>
+  </div>
+  <div class="question" data-answer="V" data-qid="q36">
+    <p class="statement"><strong>Question 36.</strong> Un déficit public annuel d’environ 168 milliards d’euros représente autour de 11 % des recettes publiques (environ 1 500 milliards d’euros).</p>
+    <div class="choices">
+      <label><input type="radio" name="q36" value="V"> Vrai</label>
+      <label><input type="radio" name="q36" value="F"> Faux</label>
+    </div>
+    <div class="feedback">
+      <p class="result"></p>
+      <p class="explanation">Si l’on rapporte le déficit aux recettes publiques totales, la France dépense chaque année environ 11 % de plus que ce qu’elle encaisse. En langage d’entreprise, cela reviendrait à une marge nette de –11 %.</p>
+    </div>
+  </div>
+  <div class="question" data-answer="F" data-qid="q37">
+    <p class="statement"><strong>Question 37.</strong> Si la France parvenait à zéro déficit pendant 20 ans, la dette publique diminuerait automatiquement chaque année.</p>
+    <div class="choices">
+      <label><input type="radio" name="q37" value="V"> Vrai</label>
+      <label><input type="radio" name="q37" value="F"> Faux</label>
+    </div>
+    <div class="feedback">
+      <p class="result"></p>
+      <p class="explanation">Avec un déficit nul, la dette cesse d’augmenter mais ne diminue pas mécaniquement : elle ne baisse réellement que si l’État dégage des excédents, si la croissance augmente plus vite que la dette, ou si l’inflation en réduit le poids relatif.</p>
+    </div>
+  </div>
+  <div class="question" data-answer="F" data-qid="q38">
+    <p class="statement"><strong>Question 38.</strong> Le budget de l’État est principalement financé par l’impôt sur le revenu payé par les ménages.</p>
+    <div class="choices">
+      <label><input type="radio" name="q38" value="V"> Vrai</label>
+      <label><input type="radio" name="q38" value="F"> Faux</label>
+    </div>
+    <div class="feedback">
+      <p class="result"></p>
+      <p class="explanation">La principale recette fiscale de l’État est la TVA. Les cotisations sociales financent surtout la Sécurité sociale. L’impôt sur le revenu ne représente qu’une part minoritaire des recettes publiques.</p>
+    </div>
+  </div>
+  <div class="question" data-answer="V" data-qid="q39">
+    <p class="statement"><strong>Question 39.</strong> La Sécurité sociale dépense davantage que l’État lui-même.</p>
+    <div class="choices">
+      <label><input type="radio" name="q39" value="V"> Vrai</label>
+      <label><input type="radio" name="q39" value="F"> Faux</label>
+    </div>
+    <div class="feedback">
+      <p class="result"></p>
+      <p class="explanation">Les régimes de Sécurité sociale (retraites, santé, famille, chômage…) représentent environ 800–850 milliards d’euros de dépenses, contre 450–500 milliards pour le budget de l’État.</p>
+    </div>
+  </div>
+  <div class="question" data-answer="V" data-qid="q40">
+    <p class="statement"><strong>Question 40.</strong> Les dépenses publiques françaises représentent plus de la moitié de la richesse produite chaque année par le pays.</p>
+    <div class="choices">
+      <label><input type="radio" name="q40" value="V"> Vrai</label>
+      <label><input type="radio" name="q40" value="F"> Faux</label>
+    </div>
+    <div class="feedback">
+      <p class="result"></p>
+      <p class="explanation">Le produit intérieur brut (PIB) mesure la valeur totale de tout ce qui est produite dans un pays en un an. Contrairement à une idée répandue, il ne correspond pas à la somme des chiffres d’affaires de toutes les entreprises, car cela compterait plusieurs fois la même richesse. Pour éviter cela, on utilise la notion de valeur ajoutée : chaque entreprise ne compte que ce qu’elle ajoute réellement au produit final. L’exemple classique est celui du blé, de la farine et du pain : l’agriculteur produit du blé, le meunier transforme ce blé en farine, puis le boulanger transforme la farine en baguette. Si l’on additionnait les chiffres d’affaires de chacun, on compterait plusieurs fois la valeur du blé. Le PIB ne retient donc que la ‘richesse créée’ à chaque étape, c’est‑à‑dire la valeur ajoutée : la production de blé par l’agriculteur, la transformation en farine par le meunier (moins le coût du blé) et la transformation en pain par le boulanger (moins le coût de la farine). On peut imaginer l’économie comme une immense ‘usine nationale’ composée de milliers d’ateliers : le PIB est la somme de toutes les valeurs ajoutées créées par ces ateliers (entreprises, administrations, indépendants…). Ainsi, le PIB mesure la richesse réellement créée dans l’année, et non le total des ventes ou des chiffres d’affaires cumulés.</p>
+    </div>
+  </div>
+</section>
+
+        <div class="controls-global">
+      <div class="score-display" id="scoreDisplay"></div>
+      <div>
+        <button id="showScoreBtn" type="button">Afficher mon score global</button>
+        <button id="resetBtn" type="button">Réinitialiser toutes les réponses</button>
+      </div>
+    </div>
+
+    <section style="margin-top:40px; padding:20px; border:1px solid #dde; border-radius:10px;">
+      <h2>Identité du participant</h2>
+      <p>Veuillez indiquer votre nom afin d’envoyer vos résultats :</p>
+      <label>
+        Votre nom :
+        <input type="text" id="participantName" style="padding:6px; width:250px;">
+      </label>
+      <button id="sendResultsBtn" type="button" style="margin-left:15px; padding:8px 14px;">
+        Envoyer mes résultats
+      </button>
+      <p id="sendStatus" style="margin-top:10px; font-size:0.9rem; color:#0046ad;"></p>
+    </section>
+  </main>
+  <footer>
+    Quiz pédagogique – version Vrai / Faux avec explications affichées après chaque réponse.
+  </footer>
+
+  <script>
+    (function() {
+      const questions = document.querySelectorAll('.question');
+      const resetBtn = document.getElementById('resetBtn');
+      const showScoreBtn = document.getElementById('showScoreBtn');
+      const scoreDisplay = document.getElementById('scoreDisplay');
+
+      questions.forEach(q => {
+        const answer = q.getAttribute('data-answer');
+        const radios = q.querySelectorAll('input[type="radio"]');
+        const feedback = q.querySelector('.feedback');
+        const resultEl = q.querySelector('.result');
+
+        radios.forEach(r => {
+          r.addEventListener('change', () => {
+            const value = r.value;
+            const isCorrect = (value === answer);
+            feedback.style.display = 'block';
+            if (isCorrect) {
+              resultEl.textContent = 'Bonne réponse ✅';
+              resultEl.classList.add('good');
+              resultEl.classList.remove('bad');
+              q.classList.add('correct');
+              q.classList.remove('incorrect');
+            } else {
+              resultEl.textContent = 'Mauvaise réponse ❌';
+              resultEl.classList.add('bad');
+              resultEl.classList.remove('good');
+              q.classList.add('incorrect');
+              q.classList.remove('correct');
+            }
+          });
+        });
+      });
+
+      showScoreBtn.addEventListener('click', () => {
+        let answered = 0;
+        let correct = 0;
+
+        questions.forEach(q => {
+          const answer = q.getAttribute('data-answer');
+          const radios = q.querySelectorAll('input[type="radio"]');
+          let chosen = null;
+          radios.forEach(r => { if (r.checked) chosen = r.value; });
+          if (chosen !== null) {
+            answered += 1;
+            if (chosen === answer) {
+              correct += 1;
+            }
+          }
+        });
+
+        if (answered === 0) {
+          scoreDisplay.textContent = "Aucune question répondue pour l’instant.";
+        } else {
+          scoreDisplay.textContent = correct + " bonne(s) réponse(s) sur " + answered + " question(s) répondue(s).";
+        }
+      });
+
+      resetBtn.addEventListener('click', () => {
+        const radios = document.querySelectorAll('input[type="radio"]');
+        radios.forEach(r => r.checked = false);
+        questions.forEach(q => {
+          q.classList.remove('correct', 'incorrect');
+          const feedback = q.querySelector('.feedback');
+          const resultEl = q.querySelector('.result');
+          if (feedback) feedback.style.display = 'none';
+          if (resultEl) {
+            resultEl.textContent = '';
+            resultEl.classList.remove('good', 'bad');
+          }
+        });
+        scoreDisplay.textContent = '';
+        const statusEl = document.getElementById('sendStatus');
+        if (statusEl) statusEl.textContent = '';
+      });
+
+      // === Partie envoi des résultats ===
+
+      const SEND_ENDPOINT = "https://script.google.com/macros/s/AKfycbxHasM_AsMQjpxb98k9sf5uzm3YPfmJjIGi_lVKwhqlj0O5VXEq9ABBa8rDV1-cm9m-dA/exec";
+
+      const sendBtn = document.getElementById('sendResultsBtn');
+      const nameInput = document.getElementById('participantName');
+      const statusEl = document.getElementById('sendStatus');
+
+      sendBtn.addEventListener('click', () => {
+        const name = nameInput.value.trim();
+        if (!name) {
+          statusEl.textContent = "Merci d’indiquer votre nom avant d’envoyer vos résultats.";
+          return;
+        }
+
+        const results = [];
+        questions.forEach(q => {
+          const qid = q.getAttribute('data-qid');
+          const ans = q.getAttribute('data-answer');
+          let chosen = null;
+          q.querySelectorAll('input[type="radio"]').forEach(r => {
+            if (r.checked) chosen = r.value;
+          });
+          results.push({
+            qid: qid,
+            chosen: chosen,
+            correct: (chosen === ans)
+          });
+        });
+
+        statusEl.textContent = "Envoi en cours...";
+
+        fetch(SEND_ENDPOINT, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ name, results })
+        })
+        .then(() => {
+          // En mode no-cors, on ne peut pas lire la réponse,
+          // mais si on arrive ici, la requête est partie côté Google.
+          statusEl.textContent = "Résultats envoyés ✔️";
+        })
+        .catch(error => {
+          console.error("Erreur fetch:", error);
+          statusEl.textContent = "Erreur lors de l’envoi des résultats.";
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
